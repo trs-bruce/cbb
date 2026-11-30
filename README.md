@@ -80,7 +80,14 @@ cbb/
 │   ├── cbb_stack_ctrl/          # 栈控制器（count_q 唯一权威状态，push 优先）
 │   └── cbb_stack_mem/           # 栈存储（独立读写双口，越界地址编码静默拦截）
 ├── crg/                         # 时钟与复位家族
-│   └── cbb_crg_rstdb/           # 复位输入同步 + 双边滤波消抖（同步/异步输入，阈值可配）
+│   ├── cbb_crg_rstdb/           # 复位输入同步 + 双边滤波消抖（同步/异步输入，阈值可配）
+│   ├── cbb_crg_rsten/           # 复位使能汇聚（源复位 + 5 路本地请求，同步撤离全确认）
+│   ├── cbb_crg_rstsc/           # 复位同步撤离（异步生效、同步撤销，单域单实例）
+│   ├── cbb_crg_clkgt/           # 集成时钟门控（ICG 语义，锁存使能防毛刺，工艺适配层可选）
+│   ├── cbb_crg_clksw/           # 无毛刺时钟切换（固定二选一，互锁同步放行）
+│   ├── cbb_crg_dcd/             # 动态时钟分频（运行期改 N，请求/应答 CDC + 无毛刺切换）
+│   ├── cbb_crg_scd/             # 静态时钟分频（编译期配置 N，f_out = f_in/divisor）
+│   └── cbb_clk_mon/             # 多通道时钟健康监测（停振超时/窗口测频/占空比检测）
 └── （更多主题分组随系列推进陆续开放）
 ```
 
@@ -139,12 +146,20 @@ cbb/
 | `cbb_stack_mem` | 栈存储 wrapper（独立读写双口 RAM，位宽切片 × 深度分 bank，越界地址静默拦截） | 第 51 期 |
 | `cbb_stack_ctrl` | 栈控制器（push 优先，地址由占用量组合预计算，状态输出与计数更新拆关键路径） | 第 52 期 |
 | `cbb_crg_rstdb` | 复位输入同步 + 双边滤波消抖（同步/异步输入可选，同步级数与消抖阈值任意配） | 第 53 期 |
+| `cbb_crg_rsten` | 复位使能汇聚单元（源复位 + req0~req4 汇聚，同步撤离全确认后输出撤离，异步/同步生效模式可选） | 第 54 期 |
+| `cbb_crg_rstsc` | 复位同步撤离单元（异步生效不等待时钟，撤离经 CBB_CDC_LVL 同步，单域单实例） | 第 55 期 |
+| `cbb_crg_clkgt` | 集成时钟门控单元（ICG 语义锁存使能防毛刺，TSMC/FPGA/generic 四分支工艺适配层） | 第 56 期 |
+| `cbb_crg_clksw` | 无毛刺时钟切换单元（固定二选一，两级互锁同步放行，支持 clk_out 域复位撤离） | 第 57 期 |
+| `cbb_crg_dcd` | 动态时钟分频器（运行期改 N，请求/应答握手 CDC + 无毛刺切换 + 输出门控） | 第 58 期 |
+| `cbb_crg_scd` | 静态时钟分频器（编译期配置 divisor，f_out = f_in/divisor） | 第 59 期 |
+| `cbb_clk_mon` | 多通道时钟健康监测（1~16 路独立配置停振超时/窗口测频/占空比检测，三类告警 + 中断归约） | 第 60 期 |
 
 ## 使用说明
 
 - **许可证**：Apache-2.0，可自由用于商业与非商业项目（详见 [LICENSE](LICENSE)）。
 - **源码定位**：本仓库源码用于**分享与评审**，模块引用的 CDC 公共宏在同组目录的 `cbb_cdc_define.v`；仿真/综合环境（testbench、filelist、脚本）不随本仓库提供。
-- **模块间引用**：`cbb_stack` 顶层例化同组目录的 `cbb_stack_ctrl` 与 `cbb_stack_mem`；`cbb_sfifo_ram` 例化 `mem/` 目录的 `cbb_ram_tp`；`cbb_crg_rstdb` 例化 `cdc/` 目录的 `cbb_cdc_lvl`。
+- **模块间引用**：`cbb_stack` 顶层例化同组目录的 `cbb_stack_ctrl` 与 `cbb_stack_mem`；`cbb_sfifo_ram` 例化 `mem/` 目录的 `cbb_ram_tp`；`cbb_crg_rstdb` / `cbb_crg_rsten` / `cbb_crg_rstsc` / `cbb_crg_clksw` / `cbb_crg_dcd` 例化 `cdc/` 目录的 `cbb_cdc_lvl`。
+- **工艺原语**：`cbb_crg_clkgt` / `cbb_crg_clksw` 引用的时钟原语 `cbb_cell_icg`（集成时钟门控单元）与 `cbb_cell_ckor2`（时钟或门单元）不随本仓库开放——ASIC 实现请映射为目标工艺库对应标准单元，FPGA/仿真请按各工艺适配层分支处理。
 - **工艺相关**：RTL 中 TSMC 12nm 等工艺宏分支（`TSMC_12` / `FPGA_XILINX` / `FPGA_ALTERA`）保留用于参考，默认 RTL 分支无任何工艺依赖。
 - **质量口径**：每个模块的企业级验证报告（UT 覆盖率、SpyGlass lint、DC 综合 PPA）随系列文章讲解，摘要见各期文章。
 
