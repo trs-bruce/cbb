@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1202" height="328" viewBox="0 0 1202 328" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" style="background:#f8fafc">
+  <defs>
+    <marker id="ah-solid" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#1f2937" /></marker>
+    <marker id="ah-thin" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#374151" /></marker>
+    <marker id="ah-stream" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#5C5C00" /></marker>
+    <marker id="ah-axil" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#0D47A1" /></marker>
+    <marker id="ah-tilelink" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#00796B" /></marker>
+    <marker id="ah-cdc" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#6A1B9A" /></marker>
+    <marker id="ah-open" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0.5,0.5 L0.5,5.5 L8,3 z" fill="#f8fafc" stroke="#1f2937" stroke-width="1" /></marker>
+  <marker id="cbb-data-arrow" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#2878B5" /></marker><marker id="cbb-control-arrow" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#4B5563" /></marker></defs>
+  <rect width="1202" height="328" fill="#f8fafc" id="_canvas_bg" />
+  <text x="601.0" y="24" text-anchor="middle" font-size="21" font-weight="600" fill="#1f2937" letter-spacing="0.2">CBB_SIMD_INT_ADD Architecture</text>
+  <rect id="data_inputs" x="36" y="66" width="185" height="78" fill="#FFFFFF" stroke="#163A5F" stroke-width="1.4" rx="8" stroke-dasharray="6 4" />
+  <text x="128" y="102" text-anchor="middle" font-size="17" font-weight="600" fill="#1f2937">Operands</text>
+  <text x="128" y="118" text-anchor="middle" font-size="17" font-weight="500" fill="#1f2937">a, b</text>
+  <rect id="fixed_adders" x="351" y="66" width="185" height="78" fill="#EEF5FB" stroke="#163A5F" stroke-width="1.4" rx="8" />
+  <text x="444" y="110" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">Per-lane adders</text>
+  <rect id="result_handling" x="666" y="66" width="185" height="78" fill="#EEF5FB" stroke="#163A5F" stroke-width="1.4" rx="8" />
+  <text x="758" y="110" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">Truncate / saturate</text>
+  <rect id="result_output" x="981" y="66" width="185" height="78" fill="#FFFFFF" stroke="#163A5F" stroke-width="1.4" rx="8" stroke-dasharray="6 4" />
+  <text x="1074" y="102" text-anchor="middle" font-size="17" font-weight="600" fill="#1f2937">Result</text>
+  <text x="1074" y="118" text-anchor="middle" font-size="17" font-weight="500" fill="#1f2937">z</text>
+  <rect id="mode_input" x="666" y="214" width="185" height="78" fill="#FFFFFF" stroke="#163A5F" stroke-width="1.4" rx="8" stroke-dasharray="6 4" />
+  <text x="758" y="250" text-anchor="middle" font-size="17" font-weight="600" fill="#1f2937">Saturation format</text>
+  <text x="758" y="266" text-anchor="middle" font-size="17" font-weight="500" fill="#1f2937">tc_mode</text>
+  <mask id="edge-label-clearance" maskUnits="userSpaceOnUse">
+    <rect width="1202" height="328" fill="#ffffff" />
+    <rect x="225.0" y="80.0" width="101.5" height="19.0" fill="#000000" />
+    <rect x="540.0" y="80.0" width="101.5" height="19.0" fill="#000000" />
+    <rect x="855.0" y="80.0" width="101.5" height="19.0" fill="#000000" />
+    <rect x="764.5" y="187.0" width="20.7" height="19.0" fill="#000000" />
+  </mask>
+  <path id="edge_data_inputs_to_fixed_adders" d="M 221.0,105.0 L 286.0,105.0 L 351.0,105.0" stroke="#2878B5" stroke-width="2.5" fill="none" marker-end="url(#cbb-data-arrow)" mask="url(#edge-label-clearance)" />
+  <path id="edge_fixed_adders_to_result_handling" d="M 536.0,105.0 L 601.0,105.0 L 666.0,105.0" stroke="#2878B5" stroke-width="2.5" fill="none" marker-end="url(#cbb-data-arrow)" mask="url(#edge-label-clearance)" />
+  <path id="edge_result_handling_to_result_output" d="M 851.0,105.0 L 916.0,105.0 L 981.0,105.0" stroke="#2878B5" stroke-width="2.5" fill="none" marker-end="url(#cbb-data-arrow)" mask="url(#edge-label-clearance)" />
+  <path id="edge_mode_input_to_result_handling" d="M 758.5,214.0 L 758.5,179.0 L 758.5,144.0" stroke="#4B5563" stroke-width="2" fill="none" marker-end="url(#cbb-control-arrow)" mask="url(#edge-label-clearance)" />
+  <text x="275.8" y="94.8" text-anchor="middle" font-size="15" fill="#1f2937">DATA_WIDTH</text>
+  <text x="590.8" y="94.8" text-anchor="middle" font-size="15" fill="#1f2937">DATA_WIDTH</text>
+  <text x="905.8" y="94.8" text-anchor="middle" font-size="15" fill="#1f2937">DATA_WIDTH</text>
+  <text x="774.8" y="201.8" text-anchor="middle" font-size="15" fill="#1f2937">1b</text>
+</svg>
