@@ -95,6 +95,14 @@ cbb/
 │   ├── cbb_reg_ws/              # 写 1 置位寄存器（W1S，按位 OR 累积，写 0 保持）
 │   ├── cbb_reg_wc/              # 写 1 清零寄存器（W1C，按位清除掩码，中断状态标配）
 │   └── cbb_reg_lock/            # 密钥锁定寄存器（写对密钥解锁，否则上锁，门控写保护）
+├── simd/                        # SIMD 运算家族（整数算术）
+│   ├── cbb_simd_int_add/        # 逐 lane 整数加法（截断/饱和，每 lane 独立）
+│   ├── cbb_simd_int_sub/        # 逐 lane 整数减法（纯组合，动态数制 + 静态饱和配置）
+│   ├── cbb_simd_int_addc/       # 逐 lane 带进位加法（直接 per-lane carry 输入/输出）
+│   ├── cbb_simd_int_addsub/     # 逐 lane 加减复用（纯组合，动态数制 + 静态饱和配置）
+│   ├── cbb_simd_int_cmp/        # 逐 lane 整数比较（6 模式，纯组合）
+│   ├── cbb_simd_int_abs/        # 逐 lane 饱和绝对值（有符号取绝对值/无符号直通）
+│   └── cbb_simd_int_sat/        # 逐 lane 定点饱和（每通道独立饱和）
 └── （更多主题分组随系列推进陆续开放）
 ```
 
@@ -166,6 +174,13 @@ cbb/
 | `cbb_reg_ws` | 写 1 置位寄存器（W1S，reg_q <= reg_q \| wdata 按位累积，写 0 保持） | 第 65 期 |
 | `cbb_reg_wc` | 写 1 清零寄存器（W1C，reg_q <= reg_q & ~wdata 按位清除，与 W1S 成镜像） | 第 66 期 |
 | `cbb_reg_lock` | 密钥锁定寄存器（wdata==UNLOCK_VALUE 解锁否则上锁，lock 门控整个寄存器堆写使能） | 第 67 期 |
+| `cbb_simd_int_add` | 逐 lane 整数加法（固定 lane、每 lane 独立截断/饱和，可配组合/寄存输出） | 第 68 期 |
+| `cbb_simd_int_sub` | 逐 lane 整数减法（纯组合、lane 独立，运行期数制 + 编译期饱和配置） | 第 69 期 |
+| `cbb_simd_int_addc` | 逐 lane 带进位加法（per-lane carry 直接输入输出，lane 间不内部级联） | 第 70 期 |
+| `cbb_simd_int_addsub` | 逐 lane 加减复用（纯组合、lane 独立，运行期数制 + 编译期饱和配置） | 第 71 期 |
+| `cbb_simd_int_cmp` | 逐 lane 整数比较（6 种比较模式 + 运行期数制选择，纯组合单周期） | 第 72 期 |
+| `cbb_simd_int_abs` | 逐 lane 饱和绝对值（有符号取绝对值并对最小负数饱和，无符号直通，组合/寄存双模式） | 第 73 期 |
+| `cbb_simd_int_sat` | 逐 lane 定点饱和（纯组合，每通道独立饱和到目标位宽） | 第 74 期 |
 
 ## 使用说明
 
