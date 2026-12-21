@@ -95,7 +95,7 @@ cbb/
 │   ├── cbb_reg_ws/              # 写 1 置位寄存器（W1S，按位 OR 累积，写 0 保持）
 │   ├── cbb_reg_wc/              # 写 1 清零寄存器（W1C，按位清除掩码，中断状态标配）
 │   └── cbb_reg_lock/            # 密钥锁定寄存器（写对密钥解锁，否则上锁，门控写保护）
-├── simd/                        # SIMD 运算家族（整数算术 + 移位打包）
+├── simd/                        # SIMD 运算家族（整数算术 + 移位打包 + 归约/最值/乘加）
 │   ├── cbb_simd_int_add/        # 逐 lane 整数加法（截断/饱和，每 lane 独立）
 │   ├── cbb_simd_int_sub/        # 逐 lane 整数减法（纯组合，动态数制 + 静态饱和配置）
 │   ├── cbb_simd_int_addc/       # 逐 lane 带进位加法（直接 per-lane carry 输入/输出）
@@ -109,7 +109,14 @@ cbb/
 │   ├── cbb_simd_int_unpack_lane/# 整数解包（零扩展+左移）
 │   ├── cbb_simd_fp_shift/       # 浮点指数缩放（z=a*2^sh）
 │   ├── cbb_simd_fp_pack/        # 浮点精度下转换（含舍入+status）
-│   └── cbb_simd_fp_unpack/      # 浮点精度上转换（无舍入 bit-exact）
+│   ├── cbb_simd_fp_unpack/      # 浮点精度上转换（无舍入 bit-exact）
+│   ├── cbb_simd_int_sum_red/    # 定点向量归约求和（平衡加法树，完整精度标量输出）
+│   ├── cbb_simd_int_max_red/    # 定点向量归约求最大值（平衡比较树，纯组合）
+│   ├── cbb_simd_int_minmax/     # 逐 lane 整数最小值/最大值（纯组合，运行期模式选择）
+│   ├── cbb_simd_fp_sum_red/     # 浮点向量归约求和（加法树 + 舍入/特殊值处理）
+│   ├── cbb_simd_fp_minmax/      # 浮点逐通道最值（min/max + NaN 模式）
+│   ├── cbb_simd_int_mult/       # 逐 lane 定点乘法（全精度积或饱和截断）
+│   └── cbb_simd_int_mac_acc/    # 逐 lane 定点乘加（外部累加向量，纯组合零状态）
 └── （更多主题分组随系列推进陆续开放）
 ```
 
@@ -195,6 +202,13 @@ cbb/
 | `cbb_simd_fp_shift` | 浮点指数缩放（z=a×2^sh，动指数不动尾数，多格式+舍入+上溢下溢） | 第 79 期 |
 | `cbb_simd_fp_pack` | 浮点精度下转换（1 拍时序，6 舍入模式+status 标志，特殊值/NaN/Inf 传播） | 第 80 期 |
 | `cbb_simd_fp_unpack` | 浮点精度上转换（1 拍时序，无舍入 bit-exact，特殊值/denormal 精确升级） | 第 81 期 |
+| `cbb_simd_int_sum_red` | 定点向量归约求和（平衡二叉加法树，完整精度标量输出，wrapper 固定 2 拍） | 第 82 期 |
+| `cbb_simd_int_max_red` | 定点向量归约求最大值（平衡比较树，纯组合，非 2 次幂补最小数） | 第 83 期 |
+| `cbb_simd_int_minmax` | 逐 lane 整数最小值/最大值（纯组合，运行期模式与数制选择） | 第 84 期 |
+| `cbb_simd_fp_sum_red` | 浮点向量归约求和（平衡加法树，多格式 + 舍入 + NaN/Inf/零符号处理） | 第 85 期 |
+| `cbb_simd_fp_minmax` | 浮点逐通道最值（min/max + NaN 传播/忽略模式，多格式） | 第 86 期 |
+| `cbb_simd_int_mult` | 逐 lane 定点乘法（全精度积与饱和截断双输出，运行期符号模式） | 第 87 期 |
+| `cbb_simd_int_mac_acc` | 逐 lane 定点乘加（外部累加向量，纯组合零状态，全精度积后扩展相加） | 第 88 期 |
 
 ## 使用说明
 
